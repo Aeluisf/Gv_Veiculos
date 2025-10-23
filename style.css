@@ -1,0 +1,1373 @@
+/* --- CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+:root {
+    --cor-primaria: #1a237e; /* Azul escuro, profissional */
+    --cor-secundaria: #f5f5f5; /* Fundo claro */
+    --cor-destaque: #ff6f00;  /* Laranja para CTAs de financiamento */
+    --cor-whatsapp: #25D366;  /* Verde WhatsApp */
+    --cor-texto: #333;
+    --cor-texto-claro: #fff;
+    --fonte-principal: 'Roboto', Arial, sans-serif; /* Você pode trocar 'Roboto' se quiser */
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    /* Espaço para o header fixo */
+    padding-top: 70px; 
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: var(--cor-primaria);
+}
+h2 {
+    font-size: 1.8rem;
+    color: var(--cor-primaria);
+    text-align: center;
+    margin-bottom: 30px;
+}
+h3 {
+    font-size: 1.3rem;
+    color: var(--cor-primaria);
+}
+
+section {
+    padding: 40px 0;
+}
+/* Remove padding de seções que são apenas layout */
+.layout-estoque, .pagina-titulo, .detalhe-layout, .pagina-conteudo, .mapa {
+    padding: 20px 0;
+}
+section.pagina-titulo {
+    padding: 30px 0;
+}
+section.mapa {
+    padding: 0; /* Mapa não tem padding */
+}
+
+/* Adiciona padding de volta em telas maiores */
+@media (min-width: 768px) {
+    .layout-estoque, .detalhe-layout, .pagina-conteudo {
+        padding: 40px 0;
+    }
+}
+
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: var(--cor-primaria);
+}
+
+/* --- BOTÕES (CTAs) --- */
+.cta-botao {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.cta-destaque, .cta-primario {
+    background-color: var(--cor-destaque);
+    color: var(--cor-texto-claro);
+}
+.cta-destaque:hover, .cta-primario:hover {
+    background-color: #e66000;
+    transform: translateY(-2px);
+}
+
+.cta-secundario {
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border: 2px solid var(--cor-primaria);
+}
+.cta-secundario:hover {
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+}
+
+.cta-whatsapp {
+    background-color: var(--cor-whatsapp);
+    color: var(--cor-texto-claro);
+}
+.cta-whatsapp:hover {
+    background-color: #128C7E;
+}
+
+.cta-botao-pequeno {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: var(--cor-texto);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.cta-botao-pequeno.cta-destaque {
+    background-color: var(--cor-destaque);
+    color: #fff;
+    border-color: var(--cor-destaque);
+}
+.cta-botao-pequeno:hover {
+    background-color: #eee;
+}
+.cta-botao-pequeno.cta-destaque:hover {
+    background-color: #e66000;
+}
+
+
+/* --- WHATSAPP FLUTUANTE --- */
+.whatsapp-flutuante {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--cor-whatsapp);
+    color: #FFF;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.whatsapp-flutuante:hover {
+    transform: scale(1.1);
+}
+
+/* --- 1. HEADER --- */
+.header-fixo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    height: 70px;
+}
+.header-fixo .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+.header-fixo .logo img {
+    height: 40px; /* Ajuste a altura do seu logo */
+    width: auto;
+}
+.header-fixo .menu-navegacao,
+.header-fixo .cta-primario {
+    display: none; /* Oculto em mobile */
+}
+.menu-mobile-botao {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--cor-primaria);
+    cursor: pointer;
+}
+
+/* --- Menu Mobile Overlay --- */
+.menu-mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.menu-mobile {
+    position: fixed;
+    top: 0;
+    right: -300px; /* Começa fora da tela */
+    width: 300px;
+    max-width: 90%;
+    height: 100%;
+    background: #fff;
+    z-index: 1002;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+.menu-mobile-fechar {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--cor-texto);
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+.menu-mobile ul {
+    list-style: none;
+    margin-top: 50px;
+}
+.menu-mobile ul li {
+    margin-bottom: 20px;
+}
+.menu-mobile ul li a {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+.menu-mobile ul li .cta-primario {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+}
+/* Classes JS para abrir/fechar o menu */
+.menu-aberto .menu-mobile-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+.menu-aberto .menu-mobile {
+    right: 0;
+}
+
+
+/* --- 2. HERO --- */
+.hero {
+    background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(26, 35, 126, 0.8)), url('images/hero-bg.jpg'); /* Coloque uma imagem de fundo aqui */
+    background-size: cover;
+    background-position: center;
+    color: var(--cor-texto-claro);
+    padding: 60px 0;
+    text-align: center;
+}
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+.busca-rapida {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.busca-rapida input,
+.busca-rapida select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.busca-rapida .cta-botao {
+    width: 100%;
+    background-color: var(--cor-destaque);
+    color: #fff;
+}
+.ctas-gemeos {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- 3. OFERTAS (CARD DE VEÍCULO) --- */
+.carrossel-veiculos, .grid-veiculos {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 coluna em mobile */
+    gap: 20px;
+}
+.vehicle-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    display: flex; /* Adicionado para cards de altura igual */
+    flex-direction: column; /* Adicionado */
+}
+.vehicle-card:hover {
+    transform: translateY(-5px);
+}
+.vehicle-card-image {
+    position: relative;
+}
+.vehicle-card-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.selo-oferta {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--cor-destaque);
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 3px;
+}
+.vehicle-card-content {
+    padding: 20px;
+    display: flex; /* Adicionado */
+    flex-direction: column; /* Adicionado */
+    flex-grow: 1; /* Adicionado (faz o conteúdo crescer) */
+}
+.vehicle-card-content h3 {
+    font-size: 1.2rem;
+    color: var(--cor-primaria);
+    margin-bottom: 5px;
+}
+.vehicle-card-content .detalhes {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+.vehicle-card-content .preco {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--cor-texto);
+    margin-bottom: 15px;
+    margin-top: auto; /* Adicionado (empurra o preço para baixo) */
+}
+.vehicle-card-botoes {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px; /* Adicionado */
+    border-top: 1px solid #eee; /* Adicionado */
+}
+.vehicle-card-botoes a {
+    flex: 1;
+    text-align: center;
+}
+
+/* --- 4. CONFIANÇA --- */
+.confianca {
+    background-color: #fff;
+}
+.pilares {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.pilar i {
+    font-size: 2.5rem;
+    color: var(--cor-destaque);
+    margin-bottom: 10px;
+}
+.pilar h3 {
+    font-size: 1.2rem;
+    color: var(--cor-primaria);
+}
+.confianca .cta-botao {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* --- 5. ESTOQUE PREVIEW --- */
+.filtros-rapidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+.filtros-rapidos button {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.filtros-rapidos button.filtro-ativo {
+    background: var(--cor-primaria);
+    color: #fff;
+    border-color: var(--cor-primaria);
+}
+.estoque-preview .cta-botao {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 30px auto 0;
+}
+
+/* --- 6. VENDIDOS --- */
+.vendidos {
+    background-color: var(--cor-primaria);
+}
+.vendidos h2, .vendidos p {
+    color: #fff;
+    text-align: center;
+}
+.carrossel-vendidos {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colunas para os vendidos */
+    gap: 15px;
+    margin-top: 20px;
+}
+.vendido-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.vendido-card img {
+    height: 150px;
+    object-fit: cover;
+}
+.tarja-vendido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    background: rgba(255, 0, 0, 0.7);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 10px 30px;
+    border: 2px solid #fff;
+}
+
+/* --- 7. DEPOIMENTOS --- */
+.grid-depoimentos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.depoimento-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 5px solid var(--cor-destaque);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.depoimento-card p {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+.depoimento-card strong {
+    color: var(--cor-primaria);
+}
+.depoimento-card span {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- 8. CTA FINAL --- */
+.cta-final {
+    background: #fff;
+    text-align: center;
+}
+.form-contato-rapido {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+.form-contato-rapido input,
+.form-contato-rapido textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: var(--fonte-principal);
+}
+.form-contato-rapido textarea {
+    min-height: 100px;
+}
+
+/* --- 9. FOOTER --- */
+footer {
+    background: #111;
+    color: #aaa;
+    padding: 50px 0 20px;
+    font-size: 0.9rem;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+.footer-logo {
+    height: 40px;
+    width: auto;
+    margin-bottom: 15px;
+    /* Filtro para deixar o logo branco (opcional) */
+    /* filter: brightness(0) invert(1); */
+}
+.footer-col h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+.footer-col ul {
+    list-style: none;
+}
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+.footer-col ul li a,
+.footer-col p {
+    color: #aaa;
+}
+.footer-col p {
+    margin-bottom: 8px;
+}
+.footer-col ul li a:hover {
+    color: #fff;
+}
+.footer-col i {
+    margin-right: 10px;
+    width: 15px;
+    color: var(--cor-destaque);
+}
+.redes-sociais {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.redes-sociais a {
+    font-size: 1.5rem;
+    color: #aaa;
+    transition: color 0.3s;
+}
+.redes-sociais a:hover {
+    color: #fff;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 0.8rem;
+}
+
+
+/* --- ================================== --- */
+/* --- AJUSTES DO SWIPER.JS (CARROSSÉIS) --- */
+/* --- ================================== --- */
+
+/* Remove o 'display: grid' que usamos como placeholder */
+.carrossel-veiculos, 
+.carrossel-vendidos {
+    display: block;
+}
+
+.swiper-container {
+    width: 100%;
+    /* Adiciona espaço para a paginação não ficar colada */
+    padding-bottom: 45px !important; 
+}
+
+/* Garante que os cards dentro do slide ocupem a altura correta */
+.swiper-slide {
+    height: auto; 
+}
+.swiper-slide .vehicle-card,
+.swiper-slide .vendido-card {
+    height: 100%; /* Faz todos os cards terem a mesma altura */
+}
+
+/* Estiliza as setas de navegação (para combinar com o site) */
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--cor-primaria) !important; /* Cor primária do site */
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    opacity: 1;
+}
+
+/* Estiliza a paginação (bolinhas) */
+.swiper-pagination-bullet {
+    background: #aaa !important;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--cor-destaque) !important; /* Cor de destaque do site */
+}
+
+/* Oculta as setas em telas mobile pequenas (opcional, mas bom) */
+@media (max-width: 767px) {
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none !important;
+    }
+}
+
+/* --- ================================== --- */
+/* --- PÁGINA 2: ESTOQUE (ESTILOS) --- */
+/* --- ================================== --- */
+
+.pagina-titulo {
+    background: #fff;
+    padding: 30px 0;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.pagina-titulo h1 {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+}
+
+/* Botão de Filtro Mobile */
+.filtro-mobile-botao {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px auto;
+}
+.filtro-mobile-botao i {
+    margin-right: 8px;
+}
+
+/* Filtros (Sidebar) */
+.filtros {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+    /* Oculto em mobile por padrão */
+    position: fixed;
+    top: 0;
+    left: -320px; /* Começa fora da tela */
+    width: 320px;
+    max-width: 90%;
+    height: 100%;
+    overflow-y: auto;
+    z-index: 1003; /* Acima do overlay do menu */
+    transition: left 0.3s ease;
+}
+/* Classe .aberto é adicionada via JS */
+.filtros.aberto {
+    left: 0;
+}
+.filtro-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.filtro-header h3 {
+    margin: 0;
+    color: var(--cor-primaria);
+}
+.filtro-fechar-botao {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.filtro-grupo {
+    margin-bottom: 20px;
+}
+.filtro-grupo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+.filtro-grupo input[type="text"],
+.filtro-grupo input[type="number"],
+.filtro-grupo input[type="date"],
+.filtro-grupo input[type="email"],
+.filtro-grupo input[type="tel"],
+.filtro-grupo textarea,
+.filtro-grupo select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: var(--fonte-principal);
+}
+.filtro-grupo textarea {
+    min-height: 120px;
+}
+.input-duplo {
+    display: flex;
+    gap: 10px;
+}
+.btn-filtrar {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.btn-limpar {
+    width: 100%;
+    text-align: center;
+}
+
+/* Resultados (Grid) */
+.ordenacao-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+}
+.ordenacao-container span {
+    font-size: 0.9rem;
+}
+.ordenacao-container select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+/* Paginação */
+.paginacao {
+    margin-top: 40px;
+}
+.paginacao ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 8px;
+}
+.paginacao .page-link {
+    display: block;
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: var(--cor-primaria);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+.paginacao .page-link:hover,
+.paginacao .page-link.active {
+    background: var(--cor-primaria);
+    color: #fff;
+    border-color: var(--cor-primaria);
+}
+
+/* --- ================================== --- */
+/* --- PÁGINA 3: DETALHE (ESTILOS) --- */
+/* --- ================================== --- */
+
+.detalhe-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Galeria de Fotos */
+.galeria-veiculo {
+    width: 100%;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+}
+.gallery-top {
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+.gallery-top img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.gallery-thumbs {
+    height: 80px; /* Altura das miniaturas */
+}
+.gallery-thumbs .swiper-slide {
+    width: 25%;
+    height: 100%;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.gallery-thumbs .swiper-slide:hover {
+    opacity: 1;
+}
+.gallery-thumbs .swiper-slide-thumb-active {
+    opacity: 1;
+    border: 2px solid var(--cor-destaque);
+}
+.gallery-thumbs .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Informações do Veículo */
+.info-veiculo h1 {
+    font-size: 1.8rem;
+}
+.info-veiculo .preco-destaque {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--cor-destaque);
+    margin: -10px 0 10px;
+}
+.info-veiculo .detalhes-rapidos {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.bloco-cta-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.bloco-cta-principal .cta-botao {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 15px;
+}
+.bloco-cta-principal .cta-botao i {
+    margin-right: 8px;
+}
+
+/* Formulário de Simulação */
+.form-simulacao-rapida {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-destaque);
+    margin-bottom: 30px;
+}
+.form-simulacao-rapida h3 {
+    text-align: center;
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+}
+.form-simulacao-rapida .cta-botao {
+    width: 100%;
+}
+
+/* Abas de Informações */
+.abas-botoes {
+    display: flex;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Para mobile */
+}
+.aba-botao {
+    padding: 10px 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #888;
+    position: relative;
+    bottom: -2px; /* Para sobrepor a borda */
+    border-bottom: 2px solid transparent;
+}
+.aba-botao.active {
+    color: var(--cor-primaria);
+    border-bottom-color: var(--cor-primaria);
+}
+
+.aba-painel {
+    display: none;
+}
+.aba-painel.active {
+    display: block;
+}
+
+.ficha-tecnica-lista {
+    list-style: none;
+}
+.ficha-tecnica-lista li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+}
+.ficha-tecnica-lista li strong {
+    color: var(--cor-primaria);
+}
+
+.opcionais-lista {
+    list-style: none;
+    column-count: 1;
+}
+.opcionais-lista li {
+    padding: 5px 0;
+}
+.opcionais-lista li i {
+    color: var(--cor-destaque);
+    margin-right: 8px;
+}
+
+/* Compartilhar */
+.compartilhar-bloco {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.compartilhar-bloco a {
+    font-size: 1.5rem;
+    color: #555;
+    transition: color 0.3s;
+}
+.compartilhar-bloco a:hover {
+    color: var(--cor-primaria);
+}
+
+/* Seção de Relacionados */
+.relacionados {
+    background-color: #fff;
+}
+
+/* --- ================================== --- */
+/* --- PÁGINAS 4-6 (NOVOS ESTILOS) --- */
+/* --- ================================== --- */
+
+/* Layout geral para páginas de conteúdo (Financiamento, Contato) */
+.layout-texto-form, .layout-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.coluna-texto h2 {
+    text-align: left;
+}
+.coluna-texto ul, .coluna-texto ol {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+.coluna-texto li {
+    margin-bottom: 10px;
+}
+.coluna-texto li i {
+    color: var(--cor-destaque);
+    margin-right: 5px;
+}
+.form-completo {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.form-completo h3 {
+    text-align: center;
+    font-size: 1.5rem;
+}
+.form-completo p {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+.form-completo .cta-botao {
+    width: 100%;
+}
+
+/* Página: Quem Somos */
+.layout-sobre {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.img-destaque {
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.mvv-container {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.mvv-item {
+    text-align: center;
+}
+.mvv-item i {
+    font-size: 2rem;
+    color: var(--cor-destaque);
+    margin-bottom: 10px;
+}
+.equipe {
+    background-color: #fff;
+}
+.equipe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.equipe-card {
+    text-align: center;
+}
+.equipe-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    border: 3px solid var(--cor-destaque);
+}
+.equipe-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+.equipe-card span {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Página: Contato */
+.info-bloco {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.info-bloco i {
+    font-size: 1.8rem;
+    color: var(--cor-destaque);
+    margin-top: 5px;
+}
+.info-bloco strong {
+    font-size: 1.1rem;
+    color: var(--cor-primaria);
+    display: block;
+}
+.coluna-info-contato h3 {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+.mapa iframe {
+    width: 100%;
+    height: 350px;
+    vertical-align: middle; /* Remove espaço extra */
+}
+
+
+/* --- ================================== --- */
+/* --- DESIGN RESPONSIVO (DESKTOP) --- */
+/* --- ================================== --- */
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    h2 {
+        font-size: 2.2rem;
+    }
+    h3 {
+        font-size: 1.4rem;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+    section.pagina-titulo {
+        padding: 40px 0;
+    }
+
+    /* 1. Header Desktop */
+    .menu-mobile-botao {
+        display: none;
+    }
+    .header-fixo .menu-navegacao {
+        display: block;
+    }
+    .header-fixo .menu-navegacao ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+    }
+    .header-fixo .menu-navegacao ul li a {
+        font-weight: bold;
+        transition: color 0.3s;
+    }
+    .header-fixo .menu-navegacao ul li a:hover,
+    .header-fixo .menu-navegacao ul li a.active {
+        color: var(--cor-destaque);
+    }
+    .header-fixo .cta-primario {
+        display: block;
+    }
+
+    /* 2. Hero Desktop */
+    .hero {
+        text-align: left;
+    }
+    .hero .container {
+        max-width: 1000px;
+    }
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .busca-rapida {
+        flex-direction: row;
+    }
+    .busca-rapida input { flex: 3; }
+    .busca-rapida select { flex: 1; }
+    .busca-rapida .cta-botao { flex: 1; width: auto; }
+    .ctas-gemeos {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    /* 3. Ofertas Desktop */
+    .carrossel-veiculos {
+        /* O JS já cuida disso com 'slidesPerView: 3' */
+    }
+
+    /* 4. Confiança Desktop */
+    .pilares {
+        flex-direction: row;
+        justify-content: space-around;
+        text-align: center;
+    }
+    .pilar {
+        flex: 1;
+        max-width: 300px;
+    }
+
+    /* 5. Estoque Preview Desktop */
+    .grid-veiculos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* 6. Vendidos Desktop */
+    .carrossel-vendidos {
+        /* O JS já cuida disso com 'slidesPerView: 4' */
+    }
+
+    /* 7. Depoimentos Desktop */
+    .grid-depoimentos {
+        flex-direction: row;
+    }
+
+    /* 8. CTA Final Desktop */
+    .form-contato-rapido {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "nome fone"
+            "msg msg"
+            "btn btn";
+    }
+    .form-contato-rapido input[placeholder*="Nome"] { grid-area: nome; }
+    .form-contato-rapido input[placeholder*="WhatsApp"] { grid-area: fone; }
+    .form-contato-rapido textarea { grid-area: msg; }
+    .form-contato-rapido button { grid-area: btn; }
+
+    /* 9. Footer Desktop */
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 2fr 1fr;
+    }
+
+    /* --- PÁGINA 2: ESTOQUE (DESKTOP) --- */
+    .pagina-titulo {
+        padding: 40px 0;
+        text-align: left;
+    }
+    .pagina-titulo h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Layout da página */
+    .layout-estoque {
+        display: grid;
+        grid-template-columns: 280px 1fr; /* Coluna fixa de 280px para filtros */
+        gap: 30px;
+        align-items: flex-start; /* Alinha o topo das colunas */
+        padding-top: 40px;
+    }
+
+    /* Oculta botão de filtro mobile */
+    .filtro-mobile-botao {
+        display: none;
+    }
+    
+    /* Filtros (Sidebar) no Desktop */
+    .filtros {
+        position: sticky; /* Fica fixo ao rolar */
+        top: 90px; /* 70px (header) + 20px (espaço) */
+        
+        /* Reseta estilos do mobile */
+        display: block;
+        position: sticky;
+        left: auto;
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        z-index: 1;
+    }
+    .filtro-fechar-botao {
+        display: none; /* Não precisa de botão de fechar no desktop */
+    }
+
+    /* Grid de Estoque no Desktop */
+    .grid-estoque {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .ordenacao-container {
+        flex-direction: row;
+        align-items: center;
+    }
+    .ordenacao-container select {
+        width: auto;
+    }
+
+    /* --- PÁGINA 3: DETALHE (DESKTOP) --- */
+    .detalhe-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 colunas */
+        gap: 40px;
+        align-items: flex-start;
+    }
+    .info-veiculo h1 {
+        font-size: 2.2rem;
+    }
+    .abas-botoes {
+        flex-wrap: nowrap;
+    }
+    .aba-botao {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
+    .galeria-veiculo {
+        position: sticky; /* Galeria fica fixa ao rolar */
+        top: 90px;
+    }
+    
+    .gallery-top img {
+        height: 450px;
+    }
+
+    .opcionais-lista {
+        column-count: 2; /* 2 colunas para opcionais no desktop */
+    }
+
+    /* --- PÁGINAS 4-6 (DESKTOP) --- */
+    .layout-texto-form, .layout-contato {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: flex-start;
+    }
+    .layout-sobre {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+    }
+    .layout-sobre .coluna-imagem {
+        order: 1; /* Inverte a ordem, imagem na direita */
+    }
+    .mvv-container {
+        flex-direction: row;
+        text-align: left;
+    }
+    .equipe-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .mapa iframe {
+        height: 450px;
+    }
+}
+
+/* Ajuste fino para telas maiores */
+@media (min-width: 1024px) {
+    .grid-veiculos {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas em telas maiores */
+    }
+    
+    .busca-rapida {
+        max-width: 900px;
+    }
+
+    /* Grid de Estoque em Telas Maiores */
+    .grid-estoque {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detalhe-layout {
+        /* Coluna da galeria um pouco maior */
+        grid-template-columns: 55% 45%; 
+    }
+
+    .layout-texto-form, .layout-contato {
+        grid-template-columns: 55% 45%;
+    }
+}

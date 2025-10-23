@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque Completo - Gv Veiculos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="whatsapp-flutuante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <header class="header-fixo">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo">
+            </a>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="estoque.html" class="active">Estoque Completo</a></li>
+                    <li><a href="financiamento.html">Financiamento</a></li>
+                    <li><a href="quem-somos.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a>
+            <button class="menu-mobile-botao" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-mobile-overlay">
+        <nav class="menu-mobile">
+            <button class="menu-mobile-fechar" aria-label="Fechar Menu">&times;</button>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="estoque.html">Estoque Completo</a></li>
+                <li><a href="financiamento.html">Financiamento</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <section class="pagina-titulo">
+            <div class="container">
+                <h1>Nosso Estoque</h1>
+                <p>Encontre o seminovo perfeito para você.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <button class="filtro-mobile-botao">
+                <i class="fa-solid fa-filter"></i> Mostrar Filtros
+            </button>
+        </div>
+
+        <div class="container layout-estoque">
+
+            <aside class="filtros">
+                <div class="filtro-header">
+                    <h3>Filtrar por</h3>
+                    <button class="filtro-fechar-botao" aria-label="Fechar Filtros">&times;</button>
+                </div>
+                
+                <form id="form-filtros">
+                    <div class="filtro-grupo">
+                        <label for="marca">Marca</label>
+                        <select id="marca" name="marca">
+                            <option value="">Todas</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="volkswagen">Volkswagen</option>
+                            <option value="chevrolet">Chevrolet</option>
+                            <option value="fiat">Fiat</option>
+                            <option value="jeep">Jeep</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="honda">Honda</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="modelo">Modelo</label>
+                        <input type="text" id="modelo" name="modelo" placeholder="Ex: Corolla, Onix...">
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label>Ano</label>
+                        <div class="input-duplo">
+                            <input type="number" id="ano-de" name="ano-de" placeholder="De">
+                            <input type="number" id="ano-ate" name="ano-ate" placeholder="Até">
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label>Preço</label>
+                        <div class="input-duplo">
+                            <input type="number" id="preco-de" name="preco-de" placeholder="De R$">
+                            <input type="number" id="preco-ate" name="preco-ate" placeholder="Até R$">
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label>Quilometragem</label>
+                        <div class="input-duplo">
+                            <input type="number" id="km-de" name="km-de" placeholder="De">
+                            <input type="number" id="km-ate" name="km-ate" placeholder="Até">
+                        </div>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" name="tipo">
+                            <option value="">Todos</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="hatch">Hatch</option>
+                            <option value="suv">SUV</option>
+                            <option value="picape">Picape</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="cambio">Câmbio</label>
+                        <select id="cambio" name="cambio">
+                            <option value="">Todos</option>
+                            <option value="automatico">Automático</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-grupo">
+                        <label for="combustivel">Combustível</label>
+                        <select id="combustivel" name="combustivel">
+                            <option value="">Todos</option>
+                            <option value="flex">Flex</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="gasolina">Gasolina</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="cta-botao cta-destaque btn-filtrar">Aplicar Filtros</button>
+                    <button type="reset" class="cta-botao-pequeno btn-limpar">Limpar Filtros</button>
+                </form>
+            </aside>
+
+            <section class="resultados-estoque">
+                <div class="ordenacao-container">
+                    <span id="total-resultados">Exibindo <strong>0</strong> de <strong>0</strong> resultados</span>
+                    <select id="ordenacao" name="ordenacao" aria-label="Ordenar por">
+                        <option value="relevantes">Ordenar por: Relevância</option>
+                        <option value="menor-preco">Menor Preço</option>
+                        <option value="maior-preco">Maior Preço</option>
+                        <option value="mais-novos">Mais Novos (Ano)</option>
+                        <option value="menor-km">Menor KM</option>
+                    </select>
+                </div>
+
+                <div class="grid-veiculos grid-estoque" id="grid-estoque-resultados">
+                    </div>
+
+                <nav class="paginacao" aria-label="Navegação das páginas">
+                    <ul>
+                        <li><a href="#" class="page-link active">1</a></li>
+                        </ul>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                 <div class="footer-col">
+                    <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo" class="footer-logo">
+                    <p>Gv Veiculos - Desde 2010 realizando sonhos.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="estoque.html">Estoque Completo</a></li>
+                        <li><a href="financiamento.html">Financiamento</a></li>
+                        <li><a href="quem-somos.html">Quem Somos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Av. Principal, 123, Centro, Sua Cidade - MA</p>
+                    <p><i class="fa-solid fa-phone"></i> (98) 3333-4444</p>
+                    <p><i class="fa-brands fa-whatsapp"></i> (98) 98888-7777</p>
+                    <p><i class="fa-solid fa-envelope"></i> contato@gvveiculos.com.br</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Funcionamento</h3>
+                    <p>Segunda a Sexta: 08:00 - 18:00</p>
+                    <p>Sábado: 08:00 - 12:00</p>
+                    <div class="redes-sociais">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Gv Veiculos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

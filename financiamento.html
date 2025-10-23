@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financiamento - Gv Veiculos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="whatsapp-flutuante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <header classs="header-fixo">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo">
+            </a>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="estoque.html">Estoque Completo</a></li>
+                    <li><a href="financiamento.html" class="active">Financiamento</a></li>
+                    <li><a href="quem-somos.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a>
+            <button class="menu-mobile-botao" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-mobile-overlay">
+        <nav class="menu-mobile">
+            <button class="menu-mobile-fechar" aria-label="Fechar Menu">&times;</button>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="estoque.html">Estoque Completo</a></li>
+                <li><a href="financiamento.html">Financiamento</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <section class="pagina-titulo">
+            <div class="container">
+                <h1>Financiamento Facilitado</h1>
+                <p>Saia de carro novo com as melhores taxas do mercado.</p>
+            </div>
+        </section>
+
+        <section class="pagina-conteudo">
+            <div class="container layout-texto-form">
+                
+                <div class="coluna-texto">
+                    <h2>Realize seu sonho na Gv Veiculos</h2>
+                    <p>Comprar seu seminovo com a gente é fácil, rápido e seguro. Temos parceria com os maiores bancos e financeiras do país para garantir a você as menores taxas de juros.</p>
+                    
+                    <h3>Vantagens de financiar com a gente:</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <strong>Aprovação Rápida:</strong> Resposta da sua análise em poucos minutos.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Flexibilidade:</strong> Planos de financiamento em até 60x.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Melhores Taxas:</strong> Negociamos diretamente com os bancos.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Aceitamos seu Usado:</strong> Use seu carro ou moto como entrada, mesmo financiado.</li>
+                    </ul>
+                    
+                    <h3>Como Funciona?</h3>
+                    <ol>
+                        <li>Preencha o formulário ao lado com seus dados.</li>
+                        <li>Nossa equipe fará uma pré-análise de crédito.</li>
+                        <li>Um consultor entrará em contato com as melhores propostas.</li>
+                        <li>Você escolhe o melhor plano, assina o contrato e sai de carro novo!</li>
+                    </ol>
+                </div>
+                
+                <div class="coluna-form">
+                    <form id="form-financiamento-completo" class="form-completo">
+                        <h3>Inicie sua Análise de Crédito</h3>
+                        <p>Preencha seus dados para uma simulação sem compromisso.</p>
+                        
+                        <div class="filtro-grupo">
+                            <label for="nome">Nome Completo*</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="cpf">CPF*</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                         <div class="filtro-grupo">
+                            <label for="nascimento">Data de Nascimento*</label>
+                            <input type="date" id="nascimento" name="nascimento" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="email">E-mail*</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="whatsapp">WhatsApp*</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(99) 90000-0000" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="renda">Renda Mensal (opcional)</label>
+                            <input type="text" id="renda" name="renda" placeholder="R$ 3.000,00">
+                        </div>
+                         <div class="filtro-grupo">
+                            <label for="veiculo-interesse">Veículo de Interesse (opcional)</label>
+                            <input type="text" id="veiculo-interesse" name="veiculo-interesse" placeholder="Ex: VW Nivus 2022">
+                        </div>
+
+                        <button type="submit" class="cta-botao cta-destaque">Enviar Análise</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Gv Veiculos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

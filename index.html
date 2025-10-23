@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gv Veiculos - Os Melhores Seminovos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="whatsapp-flutuante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <header class="header-fixo">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo">
+            </a>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="index.html" class="active">Início</a></li>
+                    <li><a href="estoque.html">Estoque Completo</a></li>
+                    <li><a href="financiamento.html">Financiamento</a></li>
+                    <li><a href="quem-somos.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a>
+            <button class="menu-mobile-botao" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-mobile-overlay">
+        <nav class="menu-mobile">
+            <button class="menu-mobile-fechar" aria-label="Fechar Menu">&times;</button>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="estoque.html">Estoque Completo</a></li>
+                <li><a href="financiamento.html">Financiamento</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>O Próximo Carro dos Seus Sonhos Está na Gv Veiculos.</h1>
+                <p>Seminovos revisados, com garantia e as melhores taxas do mercado.</p>
+                <form class="busca-rapida" id="busca-rapida-form">
+                    <input type="text" name="busca" placeholder="Buscar por Marca/Modelo...">
+                    <select name="preco" aria-label="Faixa de Preço">
+                        <option value="">Faixa de Preço</option>
+                        <option value="50000">Até 50.000</option>
+                        <option value="80000">Até 80.000</option>
+                        <option value="100000">Até 100.000</option>
+                        <option value="100001">Acima de 100.000</option>
+                    </select>
+                    <select name="ano" aria-label="Ano">
+                        <option value="">Ano</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                    </select>
+                    <button type="submit" class="cta-botao">Buscar</button>
+                </form>
+                <div class="ctas-gemeos">
+                    <a href="estoque.html" class="cta-botao cta-secundario">Ver Estoque Completo</a>
+                    <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" target="_blank" class="cta-botao cta-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="ofertas">
+            <div class="container">
+                <h2>Destaques da Semana</h2>
+                <div class="swiper-container carrossel-ofertas-container">
+                    <div class="swiper-wrapper" id="destaques-wrapper">
+                        </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="confianca">
+            <div class="container">
+                <h2>A Certeza de um Bom Negócio.</h2>
+                <div class="pilares">
+                    <div class="pilar">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>Garantia e Revisão</h3>
+                        <p>Todos os nossos veículos são 100% revisados e com garantia.</p>
+                    </div>
+                    <div class="pilar">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <h3>Melhores Taxas</h3>
+                        <p>Aprovamos seu financiamento na hora com os principais bancos.</p>
+                    </div>
+                    <div class="pilar">
+                        <i class="fa-solid fa-car-side"></i>
+                        <h3>Avaliação Justa</h3>
+                        <p>Aceitamos seu usado na troca com a melhor avaliação do mercado.</p>
+                    </div>
+                </div>
+                <a href="financiamento.html" class="cta-botao cta-destaque">Quero Fazer uma Simulação</a>
+            </div>
+        </section>
+
+        <section class="estoque-preview">
+            <div class="container">
+                <h2>Nosso Estoque</h2>
+                <div class="filtros-rapidos" id="filtros-rapidos-botoes">
+                    <button class="filtro-ativo" data-tipo="">Todos</button>
+                    <button data-tipo="suv">SUVs</button>
+                    <button data-tipo="sedan">Sedans</button>
+                    <button data-tipo="picape">Picapes</button>
+                </div>
+                <div class="grid-veiculos" id="preview-grid">
+                    </div>
+                <a href="estoque.html" class="cta-botao cta-secundario" id="btn-ver-todos">Ver Todos os 0 Carros</a>
+            </div>
+        </section>
+
+        <section class="vendidos">
+            <div class="container">
+                <h2>Clientes Satisfeitos</h2>
+                <p>Veja quem já saiu de carro novo. Seja o próximo!</p>
+                <div class="swiper-container carrossel-vendidos-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="vendido-card"><img src="images/vendido1.jpg" alt="Carro Vendido"><div class="tarja-vendido">VENDIDO</div></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="vendido-card"><img src="images/vendido2.jpg" alt="Carro Vendido"><div class="tarja-vendido">VENDIDO</div></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="vendido-card"><img src="images/vendido3.jpg" alt="Carro Vendido"><div class="tarja-vendido">VENDIDO</div></div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="vendido-card"><img src="images/vendido4.jpg" alt="Carro Vendido"><div class="tarja-vendido">VENDIDO</div></div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="depoimentos">
+            <div class="container">
+                <h2>O que nossos clientes dizem</h2>
+                <div class="grid-depoimentos">
+                    <div class="depoimento-card">
+                        <p>"Atendimento nota 10, financiamento rápido. Recomendo a Gv Veiculos!"</p>
+                        <strong>- João Silva</strong>
+                        <span>(Comprou um Onix 2020)</span>
+                    </div>
+                    <div class="depoimento-card">
+                        <p>"Encontrei o carro que queria, e a troca pelo meu usado foi muito justa."</p>
+                        <strong>- Maria Oliveira</strong>
+                        <span>(Comprou um Compass 2021)</span>
+                    </div>
+                    <div class="depoimento-card">
+                        <p>"Processo transparente e sem dor de cabeça. Loja de confiança."</p>
+                        <strong>- Carlos Pereira</strong>
+                        <span>(Comprou um Corolla 2022)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-final">
+            <div class="container">
+                <h2>Não encontrou o que procura?</h2>
+                <p>Fale com um de nossos consultores. Encontramos o carro perfeito para você.</p>
+                <form class="form-contato-rapido" method="POST" action="httpsA://formspree.io/f/SEU_ID_CTA_HOME">
+                    <input type="text" name="nome" placeholder="Seu Nome*" required>
+                    <input type="tel" name="whatsapp" placeholder="Seu WhatsApp*" required>
+                    <textarea name="mensagem" placeholder="Mensagem (opcional)"></textarea>
+                    <button type="submit" class="cta-botao cta-destaque">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo" class="footer-logo">
+                    <p>Gv Veiculos - Desde 2010 realizando sonhos.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="estoque.html">Estoque Completo</a></li>
+                        <li><a href="financiamento.html">Financiamento</a></li>
+                        <li><a href="quem-somos.html">Quem Somos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Av. Principal, 123, Centro, Sua Cidade - MA</p>
+                    <p><i class="fa-solid fa-phone"></i> (98) 3333-4444</p>
+                    <p><i class="fa-brands fa-whatsapp"></i> (98) 98888-7777</p>
+                    <p><i class="fa-solid fa-envelope"></i> contato@gvveiculos.com.br</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Funcionamento</h3>
+                    <p>Segunda a Sexta: 08:00 - 18:00</p>
+                    <p>Sábado: 08:00 - 12:00</p>
+                    <div class="redes-sociais">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Gv Veiculos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

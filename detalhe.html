@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VW Nivus Highline 1.0 TSI 2022 - Gv Veiculos</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <a href="https://api.whatsapp.com/send?phone=SEUNUMERO" class="whatsapp-flutuante" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <header class="header-fixo">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo">
+            </a>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="estoque.html">Estoque Completo</a></li>
+                    <li><a href="financiamento.html">Financiamento</a></li>
+                    <li><a href="quem-somos.html">Quem Somos</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+            <a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a>
+            <button class="menu-mobile-botao" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="menu-mobile-overlay">
+        <nav class="menu-mobile">
+            <button class="menu-mobile-fechar" aria-label="Fechar Menu">&times;</button>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="estoque.html">Estoque Completo</a></li>
+                <li><a href="financiamento.html">Financiamento</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="financiamento.html" class="cta-primario">Simule seu Financiamento</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main>
+        <div class="container">
+            <div class="detalhe-layout">
+                
+                <section class="galeria-veiculo">
+                    <div class="swiper-container gallery-top">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="images/nivus-frente.jpg" alt="VW Nivus Frente"></div>
+                            <div class="swiper-slide"><img src="images/nivus-lado.jpg" alt="VW Nivus Lateral"></div>
+                            <div class="swiper-slide"><img src="images/nivus-tras.jpg" alt="VW Nivus Traseira"></div>
+                            <div class="swiper-slide"><img src="images/nivus-int1.jpg" alt="VW Nivus Interior Painel"></div>
+                            <div class="swiper-slide"><img src="images/nivus-int2.jpg" alt="VW Nivus Interior Bancos"></div>
+                            <div class="swiper-slide"><img src="images/nivus-motor.jpg" alt="VW Nivus Motor"></div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                    
+                    <div class="swiper-container gallery-thumbs">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="images/nivus-frente.jpg" alt="VW Nivus Frente Thumbnail"></div>
+                            <div class="swiper-slide"><img src="images/nivus-lado.jpg" alt="VW Nivus Lateral Thumbnail"></div>
+                            <div class="swiper-slide"><img src="images/nivus-tras.jpg" alt="VW Nivus Traseira Thumbnail"></div>
+                            <div class="swiper-slide"><img src="images/nivus-int1.jpg" alt="VW Nivus Interior Painel Thumbnail"></div>
+                            <div class="swiper-slide"><img src="images/nivus-int2.jpg" alt="VW Nivus Interior Bancos Thumbnail"></div>
+                            <div class="swiper-slide"><img src="images/nivus-motor.jpg" alt="VW Nivus Motor Thumbnail"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="info-veiculo">
+                    <h1>VW Nivus Highline 1.0 TSI 2022</h1>
+                    <p class="preco-destaque">R$ 115.000,00</p>
+                    <p class="detalhes-rapidos">2022/2022 | 12.000 km | Câmbio Automático | Flex</p>
+
+                    <div class="bloco-cta-principal">
+                        <a href="https://api.whatsapp.com/send?phone=SEUNUMERO&text=Olá,%20tenho%20interesse%20no%20VW%20Nivus%202022%20(R$%20115.000,00)" class="cta-botao cta-whatsapp" target="_blank">
+                            <i class="fa-brands fa-whatsapp"></i> Quero! (Fale Agora)
+                        </a>
+                        <a href="#form-simulacao" class="cta-botao cta-destaque">
+                            Simular Financiamento
+                        </a>
+                        <a href="#" class="cta-botao cta-secundario">
+                            Agendar Test Drive
+                        </a>
+                    </div>
+
+                    <form id="form-simulacao" class="form-simulacao-rapida">
+                        <h3>Simule sem compromisso</h3>
+                        <div class="filtro-grupo">
+                            <label for="nome">Nome Completo*</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="cpf">CPF*</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="whatsapp">WhatsApp*</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="(99) 90000-0000" required>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="entrada">Valor de Entrada (opcional)</label>
+                            <input type="text" id="entrada" name="entrada" placeholder="R$ 20.000,00">
+                        </div>
+                        <button type="submit" class="cta-botao cta-destaque">Enviar Simulação</button>
+                    </form>
+
+                    <div class="detalhes-abas">
+                        <div class="abas-botoes">
+                            <button class="aba-botao active" data-tab="tab-descricao">Descrição</button>
+                            <button class="aba-botao" data-tab="tab-ficha">Ficha Técnica</button>
+                            <button class="aba-botao" data-tab="tab-opcionais">Opcionais</button>
+                        </div>
+
+                        <div class="abas-conteudo">
+                            <div id="tab-descricao" class="aba-painel active">
+                                <p>O VW Nivus Highline é a combinação perfeita de design, tecnologia e performance. Este modelo 2022, com apenas 12.000 km, está em estado de novo.</p>
+                                <p>Equipado com o motor 1.0 TSI, oferece economia e potência na medida certa. O câmbio automático garante conforto na cidade e na estrada. O carro é 100% revisado e possui garantia da Gv Veiculos.</p>
+                            </div>
+                            <div id="tab-ficha" class="aba-painel">
+                                <ul class="ficha-tecnica-lista">
+                                    <li><strong>Ano:</strong> 2022/2022</li>
+                                    <li><strong>KM:</strong> 12.000</li>
+                                    <li><strong>Cor:</strong> Cinza</li>
+                                    <li><strong>Câmbio:</strong> Automático</li>
+                                    <li><strong>Motor:</strong> 1.0 Turbo</li>
+                                    <li><strong>Portas:</strong> 4</li>
+                                    <li><strong>Combustível:</strong> Flex</li>
+                                    <li><strong>Placa (Final):</strong> 8</li>
+                                </ul>
+                            </div>
+                            <div id="tab-opcionais" class="aba-painel">
+                                <ul class="opcionais-lista">
+                                    <li><i class="fa-solid fa-check"></i> Ar condicionado digital</li>
+                                    <li><i class="fa-solid fa-check"></i> Direção elétrica</li>
+                                    <li><i class="fa-solid fa-check"></i> Vidros elétricos</li>
+                                    <li><i class="fa-solid fa-check"></i> Travas elétricas</li>
+                                    <li><i class="fa-solid fa-check"></i> Airbags frontais e laterais</li>
+                                    <li><i class="fa-solid fa-check"></i> Central Multimídia VW Play</li>
+                                    <li><i class="fa-solid fa-check"></i> Piloto automático adaptativo (ACC)</li>
+                                    <li><i class="fa-solid fa-check"></i> Painel digital</li>
+                                    <li><i class="fa-solid fa-check"></i> Rodas de liga leve</li>
+                                    <li><i class="fa-solid fa-check"></i> Faróis de LED</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="compartilhar-bloco">
+                        <strong>Compartilhe:</strong>
+                        <a href="#" aria-label="Compartilhar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Compartilhar no Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="ofertas relacionados">
+            <div class="container">
+                <h2>Você também pode gostar</h2>
+                <div class="swiper-container carrossel-ofertas-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="vehicle-card">
+                                </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="vehicle-card">
+                                </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="vehicle-card">
+                                </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="images/logo-gv-veiculos.png" alt="Gv Veiculos Logo" class="footer-logo">
+                    <p>Gv Veiculos - Desde 2010 realizando sonhos.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="estoque.html">Estoque Completo</a></li>
+                        <li><a href="financiamento.html">Financiamento</a></li>
+                        <li><a href="quem-somos.html">Quem Somos</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> Av. Principal, 123, Centro, Sua Cidade - MA</p>
+                    <p><i class="fa-solid fa-phone"></i> (98) 3333-4444</p>
+                    <p><i class="fa-brands fa-whatsapp"></i> (98) 98888-7777</p>
+                    <p><i class="fa-solid fa-envelope"></i> contato@gvveiculos.com.br</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Funcionamento</h3>
+                    <p>Segunda a Sexta: 08:00 - 18:00</p>
+                    <p>Sábado: 08:00 - 12:00</p>
+                    <div class="redes-sociais">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Gv Veiculos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
